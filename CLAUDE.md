@@ -1,179 +1,111 @@
-# chat-app Workspace
+# CLAUDE.md
+
 **Name:** casehub-chat-app
-**Project repo:** /Users/mdproctor/claude/casehub/slots/194/chat-app
-**Workspace type:** public
 
-## Session Start
+## CaseHub Platform Context
 
-Run `add-dir /Users/mdproctor/claude/casehub/slots/194/chat-app` before any other work.
+This repo is one of 31 in the CaseHub platform — a multi-repo Quarkus/Java
+infrastructure stack for accountable multi-agent AI systems. You are working
+in ONE repo. Other repos own adjacent capabilities. Before designing anything,
+check what already exists and where boundaries are.
 
-## Artifact Locations
+**Pre-release discipline:**
+- Best design is paramount — APIs can change across repos. No backward compatibility constraints.
+- Right work in the right repo. Check platform docs first: does this already exist? Is this the right owner?
+- Check decisions against the platform for coherence. Don't reinvent what another repo provides.
 
-| Skill | Writes to |
-|-------|-----------|
-| brainstorming (specs) | `specs/` |
-| writing-plans (plans) | `plans/` |
-| handover | `HANDOFF.md` |
-| idea-log | `IDEAS.md` |
-| design-snapshot | `snapshots/` |
-| adr | `adr/` |
-| write-blog | `blog/` |
+**Documentation — read via parent, write locally:**
 
-## Structure
+Read all docs — including this repo's — through parent:
+- `../parent/docs/INDEX.md` — start here, links to every repo and topic
+- `../parent/docs/brief/PLATFORM-BRIEF.md` — full capability catalog
+- `../parent/docs/repos/<name>/` — any repo's guides via submodule
+- GitHub fallback: `https://raw.githubusercontent.com/casehubio/parent/main/docs/`
 
-- `HANDOFF.md` — session handover (single file, overwritten each session)
-- `IDEAS.md` — idea log (single file)
-- `specs/` — brainstorming / design specs (superpowers output)
-- `plans/` — implementation plans (superpowers output)
-- `snapshots/` — design snapshots with INDEX.md (auto-pruned, max 10)
-- `adr/` — architecture decision records with INDEX.md
-- `blog/` — project diary entries with INDEX.md
+Parent aggregates all 31 repos as submodules under `docs/repos/<name>/`.
+That includes this repo — don't follow links back into your own repo
+through parent; you're already here.
 
-## Git Discipline
+Parent is READ-ONLY. Never commit or write to parent.
 
-Two git repositories are active in every session: a **workspace** (methodology artifacts: handover, blog, specs, plans, ADRs) and the **project repo** (source code).
+Write guide updates to this repo's local copies:
+- `docs/guides/consumer-guide.md`
+- `docs/guides/contributor-guide.md`
 
-Before any git operation, run `git rev-parse --show-toplevel` to confirm which repo is currently active. Do not assume — the session may have opened in either. cd to the correct repo before staging:
-- Source code commits → project repo
-- Methodology artifacts → workspace
+CI syncs local guides into parent's copies automatically.
 
-## Peer Repos — Hard Boundary
+---
 
-These are sibling repos at their canonical checkouts. **Never commit to canonical checkouts from a chat-app session.** Cross-repo slot copies (e.g. `slots/194/casehub-mosaic`) are fine — that's what slots are for.
-- casehub-parent, casehub-platform, casehub-worker, casehub-ledger, casehub-work
-- casehub-qhorus, casehub-connectors, casehub-iot, casehub-ras, casehub-desiredstate
-- casehub-agency, casehub-casehub-mosaic, casehub-engine, casehub-pages
-- claudony, casehub-openclaw, casehub-workers, casehub-ops
-- casehub-eidos, casehub-neocortex
-- casehub-aml, casehub-clinical, casehub-life, casehub-drafthouse
-- casehub-devtown, casehub-soc, casehub-fsitrading, quarkmind
+## Project Type
 
-File issues against peer repos instead of committing directly.
+**Type:** java
+**Stage:** pre-release
+**Stack:** Java 21 (on Java 26 JVM), Quarkus 3.39.3
 
-## Rules
+---
 
-- All methodology artifacts go here, not in the project repo
-- Promotion to project repo is always explicit — never automatic
-- Workspace branches mirror project branches — switch both together
+## Work Tracking
+
+**Issue tracking:** enabled
+**Repository:** casehubio/chat-app
+
+All commits reference an issue — `Refs #N` or `Closes #N`.
+
+---
 
 ## Routing
 
 | Artifact   | Destination | Notes |
 |------------|-------------|-------|
-| adr        | project     | lands in `docs/adr/` — promoted at epic close |
-| specs      | project     | lands in `docs/specs/` — promoted at epic close |
-| blog       | project     | lands in `docs/blog/` — promoted at work end |
-| plans      | workspace   | stay in workspace permanently |
-| snapshots  | workspace   | stay in workspace permanently |
+| adr        | project     | `docs/adr/` — promoted at epic close |
+| specs      | project     | `docs/specs/` — promoted at epic close |
+| blog       | project     | `docs/blog/` — promoted at work end |
+| plans      | workspace   | stay permanently |
+| snapshots  | workspace   | stay permanently |
 | handover   | workspace   | |
-
----
-
-# casehub-chat-app — Claude Code Project Guide
-
-## Platform Docs
-- [Platform Index](https://raw.githubusercontent.com/casehubio/parent/main/docs/INDEX.md) — discovery index (start here)
-- [Building Platform](https://raw.githubusercontent.com/casehubio/parent/main/docs/guides/building-platform.md) — platform contributor guide
-
-## Repo Guide
-
-This repo owns its own documentation, synced to parent via CI:
-- `docs/guides/consumer-guide.md` — for app builders: modules, APIs, quick start
-- `docs/guides/contributor-guide.md` — for platform builders: architecture, SPIs, internals
-
-Update the relevant guide in the same session when implementation changes modules, SPIs, or public APIs. Do not defer — drift compounds.
-
-Read `docs/guides/consumer-guide.md` for app-level work. Only read `docs/guides/contributor-guide.md` when modifying this repo's internals or extension points.
-
-## Project Type
-
-type: java
-
-**Stage:** pre-release
-
-**Stack:** Java 21 (on Java 26 JVM), Quarkus 3.32.2
 
 ---
 
 ## What This Project Is
 
-Chat workbench application — a runnable chat UI with qhorus runtime backend (H2 for dev/demo), REST/WebSocket endpoints, and a casehub-pages frontend. Consumes `@casehubio/casehub-mosaic-channel-activity` for the channel components (feed, nav, member panel, input, reactions, threading) and provides the app shell (workbench layout, WebSocket adapter, swipe gestures, auth layer).
-
-**This is NOT a connector or library.** It is an Integration-tier application that wires together foundation components (qhorus-api, pages-auth, casehub-mosaic-channel-activity) into a runnable chat experience. The chat-app implements `HumanParticipatingChannelBackend` for outbound WebSocket delivery via the qhorus gateway fan-out pattern.
-
----
-
-## Build and Test
-
-```bash
-JAVA_HOME=$(/usr/libexec/java_home -v 26) mvn clean install
-```
-
-**With UI:**
-```bash
-JAVA_HOME=$(/usr/libexec/java_home -v 26) mvn clean install -Pui
-```
-
-**Frontend tests (vitest + jsdom):**
-```bash
-cd src/main/webui && npx vitest run
-```
+Chat workbench application — a runnable chat UI with qhorus runtime backend
+(H2 for dev/demo), REST/WebSocket endpoints, and a casehub-pages frontend.
+Integration-tier app wiring foundation components (qhorus-api, pages-auth,
+casehub-mosaic-channel-activity) into a runnable chat experience.
 
 ---
 
-## Java on This Machine
+## Build & Test
 
 ```bash
-JAVA_HOME=$(/usr/libexec/java_home -v 26)    # Java 26, use for dev and tests
+mvn clean install                    # backend only
+mvn clean install -Pui               # with frontend
+cd src/main/webui && npx vitest run  # frontend tests
 ```
+
+**Versions:** Quarkus `3.39.3`, casehub `0.4-SNAPSHOT`. Bump together across all repos.
+
+**GitHub Packages:** `server-id: github` at `https://maven.pkg.github.com/casehubio/*`
 
 ---
-
-## Ecosystem Conventions
-
-**Quarkus version:** All projects use `3.32.2`. When bumping, bump all projects together.
-
-**GitHub Packages — dependency resolution:** Add to `pom.xml` `<repositories>`:
-```xml
-<repository>
-  <id>github</id>
-  <url>https://maven.pkg.github.com/casehubio/*</url>
-  <snapshots><enabled>true</enabled></snapshots>
-</repository>
-```
-
-**Cross-project SNAPSHOT versions:** All casehubio artifacts are `0.2-SNAPSHOT` resolved from GitHub Packages.
-
-## Project Artifacts
-
-- `CLAUDE.md`
-- `docs/`
 
 ## Frontend Dependencies
 
-This project consumes frontend packages from casehub-pages and casehub-mosaic via **Maven SNAPSHOT** artifacts (WebJar pattern).
-See [casehub-pages ADR-0001](https://github.com/casehubio/casehub-pages/blob/main/docs/adr/0001-cross-repo-frontend-dependency-management.md).
+Consumes casehub-pages and casehub-mosaic via Maven SNAPSHOT artifacts (WebJar pattern).
+Do not use npm `file:` references — they break in CI.
 
-| Source | Mechanism |
-|--------|-----------|
-| casehub-pages | Maven SNAPSHOT (`META-INF/resources/`) |
-| casehub-mosaic | Maven SNAPSHOT (`META-INF/resources/`) |
+**Local dev:** after changing pages or mosaic, run `yarn build && mvn install` in the
+source repo to publish the SNAPSHOT to `~/.m2`.
 
-**Local development:** after changing pages or casehub-mosaic, run `yarn build && mvn install` in the source repo to publish the SNAPSHOT to `~/.m2`.
+---
 
-**Do not use npm `file:` references for cross-repo dependencies** — they break in CI. See ADR-0001.
+## IntelliJ MCP Tools
 
-## Work Tracking
+Two servers available: `mcp__intellij__*` and `mcp__intellij-index__*`. Prefer
+IntelliJ over Bash for all code navigation. Check availability at session start.
 
-Issue tracking: enabled
-GitHub repo: casehubio/chat-app
-
-## Development Workflow
-
-Before designing: `superpowers:brainstorming`
-Before implementing: `superpowers:test-driven-development`
-Before committing: `superpowers:requesting-code-review`
+---
 
 ## Writing Style Guide
 
-**The writing style guide at `~/claude-workspace/writing-styles/blog-technical.md` is mandatory for all blog and diary entries.** Load it in full before drafting. Complete the pre-draft voice classification (I / we / Claude-named) before generating any prose. Do not show a draft without verifying it against the style guide.
+Blog and diary entries: load `~/claude-workspace/writing-styles/blog-technical.md` before drafting.
