@@ -3,7 +3,7 @@
 > Chat workbench application -- a runnable chat UI with qhorus runtime backend (H2 persistence), REST/WebSocket endpoints, and a casehub-pages frontend.
 
 **GitHub:** [casehubio/chat-app](https://github.com/casehubio/chat-app)
-**Tier:** Integration
+**Tier:** Application
 
 ---
 
@@ -11,7 +11,7 @@
 
 Chat workbench application that provides the app shell (workbench layout, WebSocket adapter, connection lifecycle, swipe gestures, contextual panels, JWT dev-auth) around `@casehubio/agency-ui-channel-activity` components and `@casehubio/agency-ui-commitment-viz` visualisations. The backend uses the qhorus runtime with H2 in-memory persistence, replacing the earlier SQLite/HikariCP approach (migrated in issue #22).
 
-This is NOT a connector or library. It is an Integration-tier application that wires together foundation components (qhorus-api, qhorus-runtime, pages-auth, blocks-ui-channel-activity, blocks-ui-commitment-viz) into a runnable chat experience.
+This is NOT a connector or library. It is an Application-tier workbench that wires together foundation components (qhorus-api, qhorus-runtime, pages-auth, blocks-ui-channel-activity, blocks-ui-commitment-viz) into a runnable chat experience.
 
 ## Key Abstractions
 
