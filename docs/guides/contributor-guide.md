@@ -134,7 +134,7 @@ Add the method to `ChatResource.java`. All endpoints follow the same pattern: pa
 
 ### Maven
 
-Single POM, parent is `casehub-parent` (0.2-SNAPSHOT). Build with:
+Single POM, parent is `casehub-parent` (0.4-SNAPSHOT). Build with:
 ```bash
 JAVA_HOME=$(/usr/libexec/java_home -v 26) mvn clean install       # backend only
 JAVA_HOME=$(/usr/libexec/java_home -v 26) mvn clean install -Pui   # with frontend
