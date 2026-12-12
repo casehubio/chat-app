@@ -1,17 +1,19 @@
 name: casehub-chat-app
-stack: Java 21 (on Java 26 JVM), Quarkus 3.39.3
+repo_key: chat-app
 github: casehubio/chat-app
 work_tracking: true
+stack: Java 21 (on Java 26 JVM), Quarkus 3.39.3
+project_type: java
 routing:
 - artifact: adr
   destination: project
-  notes: '`docs/adr/` — promoted at epic close'
+  notes: "`docs/adr/` — promoted at epic close"
 - artifact: specs
   destination: project
-  notes: '`docs/specs/` — promoted at epic close'
+  notes: "`docs/specs/` — promoted at epic close"
 - artifact: blog
   destination: project
-  notes: '`docs/blog/` — promoted at work end'
+  notes: "`docs/blog/` — promoted at work end"
 - artifact: plans
   destination: workspace
   notes: stay permanently
@@ -20,37 +22,45 @@ routing:
   notes: stay permanently
 - artifact: handover
   destination: workspace
+documentation_index:
+- topic: Module structure & source layout
+  document: docs/guides/contributor-guide.md
+  section: §Module Structure
+- topic: Backend data flow & WebSocket protocol
+  document: docs/guides/contributor-guide.md
+  section: §Internal Architecture
+- topic: Frontend architecture
+  document: docs/guides/contributor-guide.md
+  section: §Frontend Architecture
+- topic: Extension points (REST, datasets, panels, events)
+  document: docs/guides/contributor-guide.md
+  section: §Extension Points
+- topic: REST API (channels, messages, reactions, presence)
+  document: docs/guides/consumer-guide.md
+  section: §REST API
+- topic: WebSocket push protocol & datasets
+  document: docs/guides/consumer-guide.md
+  section: §WebSocket Protocol
+- topic: Configuration & seed data
+  document: docs/guides/consumer-guide.md
+  section: §Configuration
 build:
   commands:
-  - 'mvn clean install                    # backend only'
-  - 'mvn clean install -Pui               # with frontend'
-  - 'cd src/main/webui && npx vitest run  # frontend tests'
+  - "mvn clean install                    # backend only"
+  - "mvn clean install -Pui               # with frontend"
   notes:
-  - '**Versions:** Quarkus `3.39.3`, casehub `0.4-SNAPSHOT`. Bump together across all repos.'
-  - '**GitHub Packages:** `server-id: github` at `https://maven.pkg.github.com/casehubio/*`'
+  - "**GitHub Packages:** `server-id: github` at `https://maven.pkg.github.com/casehubio/*`"
 repo_sections:
 - title: What This Project Is
-  content: 'Chat workbench application — a runnable chat UI with qhorus runtime backend
-
+  content: |
+    Chat workbench application — a runnable chat UI with qhorus runtime backend
     (H2 for dev/demo), REST/WebSocket endpoints, and a casehub-pages frontend.
-
     Integration-tier app wiring foundation components (qhorus-api, pages-auth,
-
     casehub-mosaic-channel-activity) into a runnable chat experience.
-
-
-    ---'
 - title: Frontend Dependencies
-  content: 'Consumes casehub-pages and casehub-mosaic via Maven SNAPSHOT artifacts (WebJar pattern).
-
+  content: |
+    Consumes casehub-pages and casehub-mosaic via Maven SNAPSHOT artifacts (WebJar pattern).
     Do not use npm `file:` references — they break in CI.
 
-
     **Local dev:** after changing pages or mosaic, run `yarn build && mvn install` in the
-
     source repo to publish the SNAPSHOT to `~/.m2`.
-
-
-    ---'
-repo_key: chat-app
-project_type: java

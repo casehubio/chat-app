@@ -77,15 +77,26 @@ check for an active issue. If none, run issue-workflow Phase 1 first.
 
 ---
 
+## Documentation Index
+
+| Topic | Document | Section |
+|-------|----------|---------|
+| Module structure & source layout | `docs/guides/contributor-guide.md` | §Module Structure |
+| Backend data flow & WebSocket protocol | `docs/guides/contributor-guide.md` | §Internal Architecture |
+| Frontend architecture | `docs/guides/contributor-guide.md` | §Frontend Architecture |
+| Extension points (REST, datasets, panels, events) | `docs/guides/contributor-guide.md` | §Extension Points |
+| REST API (channels, messages, reactions, presence) | `docs/guides/consumer-guide.md` | §REST API |
+| WebSocket push protocol & datasets | `docs/guides/consumer-guide.md` | §WebSocket Protocol |
+| Configuration & seed data | `docs/guides/consumer-guide.md` | §Configuration |
+
+---
+
 ## Build & Test
 
 ```bash
 mvn clean install                    # backend only
 mvn clean install -Pui               # with frontend
-cd src/main/webui && npx vitest run  # frontend tests
 ```
-
-**Versions:** Quarkus `3.39.3`, casehub `0.4-SNAPSHOT`. Bump together across all repos.
 
 **GitHub Packages:** `server-id: github` at `https://maven.pkg.github.com/casehubio/*`
 
@@ -100,7 +111,6 @@ Chat workbench application — a runnable chat UI with qhorus runtime backend
 Integration-tier app wiring foundation components (qhorus-api, pages-auth,
 casehub-mosaic-channel-activity) into a runnable chat experience.
 
----
 
 ---
 
@@ -112,7 +122,6 @@ Do not use npm `file:` references — they break in CI.
 **Local dev:** after changing pages or mosaic, run `yarn build && mvn install` in the
 source repo to publish the SNAPSHOT to `~/.m2`.
 
----
 
 ---
 
