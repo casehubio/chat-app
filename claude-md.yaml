@@ -1,0 +1,56 @@
+name: casehub-chat-app
+stack: Java 21 (on Java 26 JVM), Quarkus 3.39.3
+github: casehubio/chat-app
+work_tracking: true
+routing:
+- artifact: adr
+  destination: project
+  notes: '`docs/adr/` — promoted at epic close'
+- artifact: specs
+  destination: project
+  notes: '`docs/specs/` — promoted at epic close'
+- artifact: blog
+  destination: project
+  notes: '`docs/blog/` — promoted at work end'
+- artifact: plans
+  destination: workspace
+  notes: stay permanently
+- artifact: snapshots
+  destination: workspace
+  notes: stay permanently
+- artifact: handover
+  destination: workspace
+build:
+  commands:
+  - 'mvn clean install                    # backend only'
+  - 'mvn clean install -Pui               # with frontend'
+  - 'cd src/main/webui && npx vitest run  # frontend tests'
+  notes:
+  - '**Versions:** Quarkus `3.39.3`, casehub `0.4-SNAPSHOT`. Bump together across all repos.'
+  - '**GitHub Packages:** `server-id: github` at `https://maven.pkg.github.com/casehubio/*`'
+repo_sections:
+- title: What This Project Is
+  content: 'Chat workbench application — a runnable chat UI with qhorus runtime backend
+
+    (H2 for dev/demo), REST/WebSocket endpoints, and a casehub-pages frontend.
+
+    Integration-tier app wiring foundation components (qhorus-api, pages-auth,
+
+    casehub-mosaic-channel-activity) into a runnable chat experience.
+
+
+    ---'
+- title: Frontend Dependencies
+  content: 'Consumes casehub-pages and casehub-mosaic via Maven SNAPSHOT artifacts (WebJar pattern).
+
+    Do not use npm `file:` references — they break in CI.
+
+
+    **Local dev:** after changing pages or mosaic, run `yarn build && mvn install` in the
+
+    source repo to publish the SNAPSHOT to `~/.m2`.
+
+
+    ---'
+repo_key: chat-app
+project_type: java
